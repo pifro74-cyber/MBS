@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MBS — Mind | Body | Spirit — Respiración, Rendimiento y Calma</title>
+<meta name="description" content="Regula tu sistema nervioso y apaga el estrés con el método MBS de Piero Sáenz. Ocean Training, Talleres de Respiración y Reconexión 1 a 1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Paleta Oficial Manual de Identidad MBS */
+  --azul-profundo: #003146;
+  --azul-profundo-dark: #00202E;
+  --celeste-calma: #5D8D95;
+  --celeste-calma-hover: #4C7981;
+  --celeste-suave: #E2E7EA;
+  --blanco: #FFFFFF;
+
+  /* Tonos neutros derivados para legibilidad UX */
+  --ink: #003146;
+  --ink-muted: #4A6572;
+  --border: #D0D8DD;
+  --shadow-sm: 0 4px 12px rgba(0, 49, 70, 0.08);
+  --shadow-md: 0 12px 32px rgba(0, 49, 70, 0.16);
+}
+
+html { scroll-behavior: smooth; }
+
+section[id], .service-block[id] {
+  scroll-margin-top: 105px;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink);
+  background: var(--blanco);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* BOTONES SÓLIDOS E ÍCONOS */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.btn:active { transform: translateY(0); }
+
+.btn-white { background: var(--blanco); color: var(--azul-profundo); }
+.btn-white:hover { background: var(--celeste-suave); }
+
+.btn-primary { background: var(--azul-profundo); color: var(--blanco); }
+.btn-primary:hover { background: var(--celeste-calma); }
+
+.btn-celeste { background: var(--celeste-calma); color: var(--blanco); }
+.btn-celeste:hover { background: var(--celeste-calma-hover); }
+
+.wa-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.cta-microcopy {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 10px;
+  font-weight: 400;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 74px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--celeste-suave);
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none; color: var(--azul-profundo);
+  flex-shrink: 0;
+}
+.nav-brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+.nav-brand-title { font-size: 20px; font-weight: 800; letter-spacing: 0.08em; }
+.nav-brand-sub { font-size: 9px; font-weight: 600; letter-spacing: 0.16em; color: var(--celeste-calma); }
+
+.nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+.nav-links a:not(.btn) {
+  font-size: 13.5px; font-weight: 500; color: var(--ink-muted);
+  text-decoration: none; transition: color 0.2s; white-space: nowrap;
+}
+.nav-links a:not(.btn):hover { color: var(--azul-profundo); }
+.nav-cta { padding: 10px 20px; font-size: 13.5px; }
+
+/* Checkbox nativo oculto para garantizar apertura táctil sin depender solo de JS */
+.nav-toggle-checkbox {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--azul-profundo);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.menu-toggle .icon-close { display: none; }
+
+/* HERO CON FOTO FIJA EN ESCRITORIO Y SCROLL EN EL TEXTO */
+.hero {
+  min-height: 95vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 130px 24px 96px;
+  position: relative;
+  overflow: hidden;
+  color: var(--blanco);
+  background: linear-gradient(150deg, var(--azul-profundo-dark) 0%, var(--azul-profundo) 55%, var(--celeste-calma) 100%);
+}
+.hero-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(150deg, var(--azul-profundo-dark) 0%, var(--azul-profundo) 55%, var(--celeste-calma) 100%);
+}
+.hero-bg img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.1);
+}
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 32, 46, 0.86) 0%,
+    rgba(0, 49, 70, 0.76) 55%,
+    rgba(0, 32, 46, 0.85) 100%
+  );
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 820px;
+  will-change: transform, opacity;
+}
+.hero-logo { margin-bottom: 26px; opacity: 0.96; }
+.hero-eyebrow {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--celeste-suave); opacity: 0.88; margin-bottom: 14px;
+}
+.hero-title {
+  font-size: clamp(44px, 7.5vw, 84px);
+  font-weight: 800; color: var(--blanco);
+  letter-spacing: -0.03em; line-height: 1.02;
+  margin-bottom: 14px;
+}
+.hero-title span { color: var(--celeste-calma); font-weight: 300; }
+.hero-tagline {
+  font-size: clamp(13px, 1.8vw, 16px);
+  font-weight: 500; letter-spacing: 0.24em;
+  color: var(--celeste-suave);
+  text-transform: uppercase; margin-bottom: 26px;
+}
+.hero-desc {
+  font-size: 17px; color: rgba(255, 255, 255, 0.92);
+  max-width: 560px; line-height: 1.7; margin-bottom: 42px;
+  font-weight: 300;
+}
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+
+/* SECCIONES SIGUIENTES CUBREN EL HERO AL HACER SCROLL */
+.pillars, .services, .founder, .cta-strip, footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* PILARES MBS */
+.pillars { background: var(--celeste-suave); padding: 92px 48px; }
+.pillars-inner, .services-inner, .founder-inner { max-width: 1080px; margin: 0 auto; }
+.section-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--celeste-calma); margin-bottom: 10px;
+}
+.section-title {
+  font-size: clamp(28px, 4vw, 42px); font-weight: 800;
+  color: var(--azul-profundo); letter-spacing: -0.02em; line-height: 1.15;
+  margin-bottom: 14px;
+}
+.section-desc {
+  font-size: 16px; color: var(--ink-muted);
+  max-width: 580px; line-height: 1.65;
+}
+.pillars-header { margin-bottom: 48px; }
+.pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.pillar-card {
+  background: var(--blanco);
+  border-radius: 14px; padding: 36px 30px;
+  border: 1px solid rgba(0, 49, 70, 0.08);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.pillar-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.pillar-letter {
+  font-size: 40px; font-weight: 800; letter-spacing: -0.03em;
+  color: var(--azul-profundo); line-height: 1; margin-bottom: 12px;
+}
+.pillar-name {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--celeste-calma); margin-bottom: 12px;
+}
+.pillar-desc { font-size: 14.5px; color: var(--ink-muted); line-height: 1.65; }
+
+/* SERVICIOS */
+.services { padding: 96px 48px; background: var(--blanco); }
+.services-header { margin-bottom: 64px; }
+
+.service-block {
+  display: grid; grid-template-columns: 1.1fr 0.9fr;
+  gap: 56px; align-items: center; margin-bottom: 56px;
+}
+.service-block:last-child { margin-bottom: 0; }
+.service-block.reverse { grid-template-columns: 0.9fr 1.1fr; }
+.service-block.reverse .service-text { order: 2; }
+.service-block.reverse .service-visual { order: 1; }
+
+.service-title {
+  font-size: clamp(34px, 4.2vw, 46px); font-weight: 900;
+  color: var(--azul-profundo); letter-spacing: -0.025em; line-height: 1.08;
+  margin-bottom: 8px;
+}
+.service-subtitle {
+  font-size: clamp(16px, 1.8vw, 19px); font-weight: 600;
+  color: var(--celeste-calma); line-height: 1.35;
+  margin-bottom: 6px;
+}
+.service-meta {
+  font-size: 13px; color: var(--ink-muted); font-weight: 500;
+  letter-spacing: 0.02em; margin-bottom: 20px;
+}
+.service-desc {
+  font-size: 15.5px; color: var(--ink-muted); line-height: 1.7;
+  margin-bottom: 24px;
+}
+.service-points { list-style: none; margin-bottom: 24px; }
+.service-points li {
+  font-size: 14.5px; color: var(--azul-profundo);
+  padding: 11px 0; border-bottom: 1px solid var(--celeste-suave);
+  display: flex; gap: 12px; align-items: baseline;
+}
+.service-points li:first-child { border-top: 1px solid var(--celeste-suave); }
+.service-points li::before {
+  content: '—'; color: var(--celeste-calma); font-weight: 700; flex-shrink: 0;
+}
+
+.service-audience {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin-bottom: 26px;
+  line-height: 1.5;
+}
+.service-audience strong {
+  color: var(--azul-profundo);
+  font-weight: 700;
+}
+
+/* TARJETAS VISUALES CON FOTOGRAFÍAS, SLIDESHOW Y FILTRO TRANSLÚCIDO MBS */
+.service-visual {
+  border-radius: 18px;
+  aspect-ratio: 4/3;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 28px 32px; text-align: center;
+  position: relative; overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background-color: var(--azul-profundo);
+}
+.service-slideshow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.service-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.15) brightness(1.06);
+  transition: transform 0.6s ease;
+  z-index: 1;
+}
+.service-slideshow .service-photo {
+  opacity: 0;
+  transition: opacity 1.1s ease-in-out, transform 6s ease;
+}
+.service-slideshow .service-photo.active {
+  opacity: 1;
+  transform: scale(1.04);
+}
+.service-visual:hover .service-slideshow .service-photo.active {
+  transform: scale(1.08);
+}
+.service-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transition: opacity 0.35s ease;
+}
+.visual-ocean::after {
+  background: radial-gradient(circle at center, rgba(0, 38, 55, 0.50) 0%, rgba(0, 49, 70, 0.36) 100%);
+}
+.visual-talleres::after {
+  background: linear-gradient(155deg, rgba(0, 49, 70, 0.52) 0%, rgba(93, 141, 149, 0.56) 100%);
+}
+.visual-reconexion::after {
+  background: linear-gradient(155deg, rgba(0, 49, 70, 0.54) 0%, rgba(76, 121, 129, 0.50) 100%);
+}
+.service-visual:hover::after {
+  opacity: 0.78;
+}
+
+/* Lockup horizontal oficial sobre las fotos de los 3 servicios */
+.visual-logo-lockup {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: left;
+  position: relative;
+  z-index: 3;
+  color: var(--blanco);
+  filter: drop-shadow(0 3px 14px rgba(0, 20, 32, 0.58));
+}
+.visual-logo-lockup svg {
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+}
+.visual-logo-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.visual-brand-ocean-bold {
+  font-size: 31px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 0.98;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0, 18, 28, 0.5);
+}
+.visual-brand-ocean-light {
+  font-size: 31px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0, 18, 28, 0.5);
+}
+.visual-brand-ocean-sub {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  margin-top: 6px;
+  opacity: 0.96;
+  text-shadow: 0 1px 8px rgba(0, 18, 28, 0.5);
+}
+.visual-brand-main {
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0, 18, 28, 0.5);
+}
+.visual-brand-sub-lines {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.32;
+  text-transform: uppercase;
+  margin-top: 4px;
+  opacity: 0.96;
+  text-shadow: 0 1px 8px rgba(0, 18, 28, 0.5);
+}
+.visual-brand-sub-single {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  margin-top: 5px;
+  opacity: 0.96;
+  text-shadow: 0 1px 8px rgba(0, 18, 28, 0.5);
+}
+
+/* Indicadores discretos del carrusel */
+.slide-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 4;
+}
+.slide-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+.slide-dot.active {
+  background: var(--blanco);
+  transform: scale(1.25);
+}
+
+/* FORMATOS TALLERES */
+.format-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+.format-card { background: var(--celeste-suave); border-radius: 8px; padding: 14px; }
+.format-label {
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--celeste-calma); margin-bottom: 4px;
+}
+.format-title { font-size: 13.5px; font-weight: 700; color: var(--azul-profundo); }
+
+/* RECONEXIÓN HIGHLIGHTS */
+.exclusivity {
+  background: var(--celeste-suave);
+  border-left: 4px solid var(--azul-profundo);
+  border-radius: 6px; padding: 14px 18px;
+  margin-bottom: 24px; font-size: 14px; color: var(--azul-profundo);
+}
+.recon-highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
+.recon-item {
+  border: 1px solid var(--celeste-suave); border-radius: 8px;
+  padding: 16px 12px; text-align: center;
+  background: var(--blanco);
+}
+.recon-num { font-size: 22px; font-weight: 800; color: var(--azul-profundo); line-height: 1.1; margin-bottom: 4px; }
+.recon-label { font-size: 12px; color: var(--ink-muted); line-height: 1.3; }
+
+/* SECCIÓN FUNDADOR — PIERO SÁENZ */
+.founder {
+  background: var(--celeste-suave);
+  padding: 96px 48px;
+  border-top: 1px solid rgba(0, 49, 70, 0.08);
+}
+.founder-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 56px;
+  align-items: center;
+}
+.founder-photo-wrap {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  background: var(--azul-profundo);
+  box-shadow: var(--shadow-md);
+}
+.founder-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.1);
+}
+.founder-photo-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 32, 46, 0.84) 0%, rgba(0, 49, 70, 0.22) 55%, rgba(93, 141, 149, 0.25) 100%);
+}
+.founder-caption {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  z-index: 2;
+  color: var(--blanco);
+}
+.founder-caption strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.founder-caption span {
+  font-size: 12.5px;
+  color: var(--celeste-suave);
+  letter-spacing: 0.06em;
+}
+.founder-bio {
+  font-size: 15.5px;
+  color: var(--ink-muted);
+  line-height: 1.75;
+  margin-bottom: 18px;
+}
+.credentials-box {
+  background: var(--blanco);
+  border-radius: 14px;
+  padding: 26px 28px;
+  margin-top: 26px;
+  border: 1px solid rgba(0, 49, 70, 0.08);
+  box-shadow: var(--shadow-sm);
+}
+.credentials-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--celeste-calma);
+  margin-bottom: 16px;
+}
+.credentials-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.credentials-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--azul-profundo);
+  line-height: 1.5;
+}
+.cred-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--celeste-calma);
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+/* BLOQUE FINAL DE CONTACTO CON ACCESOS DIRECTOS */
+.cta-strip {
+  background: var(--azul-profundo);
+  padding: 96px 24px;
+  text-align: center;
+  color: var(--blanco);
+}
+.cta-inner { max-width: 780px; margin: 0 auto; }
+.cta-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--celeste-calma);
+  margin-bottom: 12px;
+}
+.cta-strip h2 {
+  font-size: clamp(28px, 4vw, 42px); font-weight: 800;
+  letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 14px;
+}
+.cta-strip p {
+  font-size: 16px; color: var(--celeste-suave);
+  line-height: 1.7; margin: 0 auto 34px; max-width: 560px; font-weight: 300;
+}
+.cta-main-wrap {
+  margin-bottom: 36px;
+}
+.cta-main-btn {
+  padding: 16px 32px;
+  font-size: 15px;
+}
+.cta-strip .cta-microcopy {
+  color: rgba(226, 231, 234, 0.78);
+  margin-top: 12px;
+}
+.cta-quick-wrap {
+  padding-top: 28px;
+  border-top: 1px solid rgba(226, 231, 234, 0.14);
+}
+.cta-quick-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(226, 231, 234, 0.78);
+  margin-bottom: 14px;
+}
+.cta-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.cta-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 18px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--blanco);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+.cta-quick-btn:hover {
+  background: var(--celeste-calma);
+  border-color: var(--celeste-calma);
+  transform: translateY(-2px);
+}
+.cta-quick-btn .wa-icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* BOTÓN FLOTANTE DE WHATSAPP (APARECE AL BAJAR DEL HERO) */
+.wa-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99;
+  background: var(--azul-profundo);
+  color: var(--blanco);
+  padding: 13px 20px;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 31, 45, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+}
+.wa-float.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.wa-float:hover {
+  background: var(--celeste-calma);
+  transform: translateY(-3px);
+}
+
+/* FOOTER */
+footer {
+  background: var(--blanco);
+  border-top: 1px solid var(--celeste-suave);
+  padding: 36px 48px 44px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 13px; color: var(--ink-muted);
+}
+
+.divider { height: 1px; background: var(--celeste-suave); margin-bottom: 56px; }
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  nav { padding: 0 24px; }
+  .menu-toggle { display: inline-flex; }
+  .nav-links {
+    display: none; position: absolute; top: 74px; left: 0; right: 0;
+    background: var(--blanco); flex-direction: column; padding: 24px;
+    border-bottom: 1px solid var(--celeste-suave); gap: 18px;
+    box-shadow: var(--shadow-md);
+  }
+  /* Apertura garantizada por CSS puro cuando el checkbox está marcado */
+  .nav-toggle-checkbox:checked ~ .nav-links,
+  .nav-links.open {
+    display: flex;
+  }
+  .nav-toggle-checkbox:checked ~ .menu-toggle .icon-open { display: none; }
+  .nav-toggle-checkbox:checked ~ .menu-toggle .icon-close { display: inline; }
+
+  .hero-bg { position: absolute; height: 100%; }
+  .pillars, .services, .founder { padding: 64px 24px; }
+  .pillars-grid { grid-template-columns: 1fr; }
+  .service-block, .service-block.reverse, .founder-grid { grid-template-columns: 1fr; gap: 32px; margin-bottom: 44px; }
+  .founder-grid { margin-bottom: 0; }
+  .founder-photo-wrap { position: relative; top: 0; max-width: 440px; margin: 0 auto; }
+  .service-block.reverse .service-text { order: 1; }
+  .service-block.reverse .service-visual { order: 2; }
+  .divider { margin-bottom: 44px; }
+  .format-grid { grid-template-columns: 1fr; }
+  .hero-btns { flex-direction: column; width: 100%; max-width: 340px; }
+  .hero-btns .btn { width: 100%; }
+  .cta-quick-links { flex-direction: column; align-items: center; }
+  .cta-quick-btn { width: 100%; max-width: 320px; justify-content: center; }
+  .wa-float span { display: none; }
+  .wa-float { padding: 15px; border-radius: 50%; bottom: 20px; right: 20px; }
+  footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 24px 84px; }
+}
+@media (max-width: 520px) {
+  .visual-logo-lockup { gap: 14px; }
+  .visual-logo-lockup svg { width: 74px; height: 74px; }
+  .visual-brand-ocean-bold, .visual-brand-ocean-light { font-size: 24px; }
+  .visual-brand-ocean-sub { font-size: 12.5px; }
+  .visual-brand-main { font-size: 22px; }
+  .visual-brand-sub-lines { font-size: 11px; }
+  .visual-brand-sub-single { font-size: 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV CON LOGO OFICIAL MBS -->
+<nav id="main-nav">
+  <a class="nav-brand" href="#" aria-label="MBS Inicio">
+    <svg width="38" height="38" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="46" stroke="#003146" stroke-width="3.2"/>
+      <circle cx="50" cy="50" r="39" stroke="#003146" stroke-width="2.2"/>
+      <line x1="50" y1="22" x2="50" y2="48" stroke="#003146" stroke-width="3" stroke-linecap="round"/>
+      <path d="M44 28C33 28 27 42 27 56C27 68 33 75 41 75C44 75 45 71 45 64V33C45 29.5 44.5 28 44 28Z" stroke="#003146" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M56 28C67 28 73 42 73 56C73 68 67 75 59 75C56 75 55 71 55 64V33C55 29.5 55.5 28 56 28Z" stroke="#003146" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M11 49C20 52 26 44 36 44C45 44 47 50 50 50C53 50 55 44 64 44C74 44 80 52 89 49" stroke="#003146" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div class="nav-brand-text">
+      <span class="nav-brand-title">MBS</span>
+      <span class="nav-brand-sub">MIND | BODY | SPIRIT</span>
+    </div>
+  </a>
+
+  <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox" aria-hidden="true">
+  <label for="nav-toggle" class="menu-toggle" id="menu-toggle" aria-label="Abrir o cerrar menú" role="button" tabindex="0">
+    <span class="icon-open">☰</span>
+    <span class="icon-close">✕</span>
+  </label>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#metodologia">Metodología</a></li>
+    <li><a href="#ocean-training">Ocean Training</a></li>
+    <li><a href="#talleres">Talleres</a></li>
+    <li><a href="#reconexion">Reconexión</a></li>
+    <li><a href="#fundador">Fundador</a></li>
+    <li>
+      <a href="https://wa.me/51974622184?text=Hola%20Piero,%20me%20gustar%C3%ADa%20agendar%20una%20asesor%C3%ADa%20en%20MBS" target="_blank" rel="noopener" class="btn btn-primary nav-cta">
+        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+        Contáctanos
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<!-- HERO CON FOTO FIJA Y SCROLL EN EL TEXTO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="hero.jpg" alt="" onerror="this.style.display='none'">
+  </div>
+
+  <div class="hero-content" id="hero-content">
+    <div class="hero-logo">
+      <svg width="76" height="76" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="46" stroke="#FFFFFF" stroke-width="2.8"/>
+        <circle cx="50" cy="50" r="39" stroke="#FFFFFF" stroke-width="1.8"/>
+        <line x1="50" y1="22" x2="50" y2="48" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M44 28C33 28 27 42 27 56C27 68 33 76 41 76C44 76 45 72 45 64V31C45 27.5 44.5 26 44 26Z" stroke="#FFFFFF" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M56 28C67 28 73 40 73 55C73 68 67 76 59 76C56 76 55 72 55 64V31C55 27.5 55.5 26 56 26Z" stroke="#FFFFFF" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M11 49C20 52 26 44 36 44C45 44 47 50 50 50C53 50 55 44 64 44C74 44 80 52 89 49" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <p class="hero-eyebrow">Metodología integral de respiración y rendimiento</p>
+    <h1 class="hero-title">Mind <span>|</span> Body <span>|</span> Spirit</h1>
+    <p class="hero-tagline">Respiración · Rendimiento · Calma</p>
+    <p class="hero-desc">Tu respiración es el interruptor directo de tu sistema nervioso. Te enseñamos a usar la fisiología respiratoria para dominar el estrés, potenciar tu energía y rendir bajo presión.</p>
+    <div class="hero-btns">
+      <a href="#servicios" class="btn btn-white">Conoce nuestros servicios</a>
+      <a href="https://wa.me/51974622184?text=Hola%20Piero,%20me%20gustar%C3%ADa%20agendar%20una%20asesor%C3%ADa%20sobre%20MBS" target="_blank" rel="noopener" class="btn btn-celeste">
+        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+        Agenda una asesoría
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PILARES MBS -->
+<section class="pillars" id="metodologia">
+  <div class="pillars-inner">
+    <div class="pillars-header">
+      <p class="section-label">La Filosofía Madre</p>
+      <h2 class="section-title">Tres pilares. Un mismo sistema.</h2>
+      <p class="section-desc">MBS es la base de todo lo que hacemos: fisiología respiratoria aplicada para equilibrar mente, cuerpo y respuesta emocional.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-letter">M</div>
+        <div class="pillar-name">Mind · Mente</div>
+        <p class="pillar-desc">Regulación del sistema nervioso y activación del nervio vago para apagar la ansiedad y sostener la claridad mental en momentos de alta demanda.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-letter">B</div>
+        <div class="pillar-name">Body · Cuerpo</div>
+        <p class="pillar-desc">Biomecánica pulmonar, tolerancia al CO₂ y eficiencia de oxígeno para recuperar tu energía vital y elevar tu capacidad física.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-letter">S</div>
+        <div class="pillar-name">Spirit · Espíritu</div>
+        <p class="pillar-desc">Autonomía y temple en situaciones límite: entrenar la calma en incomodidad controlada para responder con propósito y no por impulso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="services" id="servicios">
+  <div class="services-inner">
+    <div class="services-header">
+      <p class="section-label">Nuestros Servicios</p>
+      <h2 class="section-title">Tres caminos según tu objetivo.</h2>
+    </div>
+
+    <!-- OCEAN TRAINING -->
+    <div class="service-block" id="ocean-training">
+      <div class="service-text">
+        <h3 class="service-title">Ocean Training</h3>
+        <p class="service-subtitle">Alto Rendimiento y Seguridad Acuática</p>
+        <p class="service-meta">Presencial · Piscina &amp; Mar (Punta Hermosa / Lima)</p>
+        <p class="service-desc">Entrenamiento físico y mental en el agua. Fusionamos acondicionamiento funcional con apnea dinámica para que desarrolles resistencia, confianza y control bajo presión real.</p>
+        <ul class="service-points">
+          <li><strong>Potencia y resistencia:</strong> Acondicionamiento cardiovascular y tolerancia al desgaste físico.</li>
+          <li><strong>Gestión de oxígeno:</strong> Aprende a regular tus pulsaciones y acelerar tu recuperación entre series o revolcones.</li>
+          <li><strong>Control del pánico:</strong> Simulaciones de estrés controlado en piscina y mar para mantener la calma bajo el agua.</li>
+        </ul>
+        <p class="service-audience"><strong>Enfocado en:</strong> Surfistas · Nadadores de aguas abiertas · Deportistas acuáticos</p>
+        <a href="https://wa.me/51974622184?text=Hola%20Piero,%20quiero%20informaci%C3%B3n%20y%20horarios%20de%20Ocean%20Training" target="_blank" rel="noopener" class="btn btn-primary">
+          <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+          Consultar horarios
+        </a>
+      </div>
+
+      <!-- Carrusel Ocean Training + Logo Horizontal Oficial -->
+      <div class="service-visual visual-ocean" id="ocean-slider">
+        <div class="service-slideshow">
+          <img class="service-photo active" src="ocean-1.jpg.png" loading="lazy" alt="Entrenamiento con lastre y Buddy System Ocean Training">
+          <img class="service-photo" src="ocean-2.jpg.png" loading="lazy" alt="Apnea dinámica en piscina Ocean Training">
+          <img class="service-photo" src="ocean-3.jpg.png" loading="lazy" alt="Acondicionamiento subacuático con pesa rusa MBS">
+        </div>
+
+        <div class="visual-logo-lockup">
+          <svg width="92" height="92" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="46" stroke="#FFFFFF" stroke-width="3.2"/>
+            <line x1="50" y1="21" x2="50" y2="44" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M44 27C33 27 27 40 27 55C27 67 33 74 41 74C44 74 45 70 45 62V32C45 28.5 44.5 27 44 27Z" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M56 27C67 27 73 40 73 55C73 67 67 74 59 74C56 74 55 70 55 62V32C55 28.5 55.5 27 56 27Z" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M4.6 42.5C15 45.5 23 37 35 37C44.5 37 47 43 50 43C53 43 55.5 37 65 37C77 37 85 45.5 95.4 42.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M4 49.5C15 52.5 23 44 35 44C44.5 44 47 50 50 50C53 50 55.5 44 65 44C77 44 85 52.5 96 49.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M4.6 56.5C15 59.5 23 51 35 51C44.5 51 47 57 50 57C53 57 55.5 51 65 51C77 51 85 59.5 95.4 56.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+          <div class="visual-logo-text">
+            <div class="visual-brand-ocean-bold">OCEAN</div>
+            <div class="visual-brand-ocean-light">TRAINING</div>
+            <div class="visual-brand-ocean-sub">Live Safely</div>
+          </div>
+        </div>
+
+        <div class="slide-dots">
+          <span class="slide-dot active" data-index="0"></span>
+          <span class="slide-dot" data-index="1"></span>
+          <span class="slide-dot" data-index="2"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- TALLERES MBS -->
+    <div class="service-block reverse" id="talleres">
+      <div class="service-text">
+        <h3 class="service-title">Talleres MBS</h3>
+        <p class="service-subtitle">Respiración, Apnea y Gestión de Estrés</p>
+        <p class="service-meta">Sesiones prácticas · Herramientas inmediatas para tu sistema nervioso</p>
+        <p class="service-desc">Cuando vives en alerta constante, tu mente no desacelera ni al acostarte. En estos entrenamientos vivenciales aprendes cómo tu forma de respirar define tu nivel de estrés, descanso y enfoque, adaptando la experiencia a tres modalidades:</p>
+
+        <div class="format-grid">
+          <div class="format-card">
+            <div class="format-label">Grupales</div>
+            <div class="format-title">Talleres abiertos</div>
+          </div>
+          <div class="format-card">
+            <div class="format-label">Empresas (B2B)</div>
+            <div class="format-title">Equipos &amp; Pausas</div>
+          </div>
+          <div class="format-card">
+            <div class="format-label">A medida</div>
+            <div class="format-title">Sesiones 1 a 1</div>
+          </div>
+        </div>
+
+        <ul class="service-points">
+          <li><strong>Gestión de Estrés &amp; Sueño:</strong> Técnicas prácticas para reducir el cortisol, apagar la alerta mental y dormir profundo.</li>
+          <li><strong>Respiración &amp; Performance:</strong> Expansión de capacidad pulmonar, estiramientos torácicos y equilibrio entre oxígeno y CO₂.</li>
+          <li><strong>Apnea &amp; Rescate Oceánico:</strong> Protocolos prácticos de control emocional y seguridad en olas grandes.</li>
+        </ul>
+        <a href="https://wa.me/51974622184?text=Hola%20Piero,%20quiero%20informaci%C3%B3n%20sobre%20los%20Talleres%20MBS" target="_blank" rel="noopener" class="btn btn-primary">
+          <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+          Solicitar información
+        </a>
+      </div>
+
+      <!-- Carrusel Talleres + Logo Horizontal Oficial -->
+      <div class="service-visual visual-talleres" id="talleres-slider">
+        <div class="service-slideshow">
+          <img class="service-photo active" src="taller-1.jpg.png" loading="lazy" alt="Práctica de respiración en grupo Talleres MBS">
+          <img class="service-photo" src="taller-2.jpg.png" loading="lazy" alt="Piero Sáenz guiando técnica respiratoria en taller">
+          <img class="service-photo" src="taller-3.jpg.jpeg" loading="lazy" alt="Taller corporativo B2B de gestión de estrés MBS">
+        </div>
+
+        <div class="visual-logo-lockup">
+          <svg width="92" height="92" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="46" stroke="#FFFFFF" stroke-width="3.2"/>
+            <circle cx="50" cy="50" r="39" stroke="#FFFFFF" stroke-width="2.4"/>
+            <line x1="50" y1="22" x2="50" y2="48" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 27C33 27 27 41 27 55C27 67 33 75 41 75C44 75 45 71 45 63V32C45 28.5 44.5 27 44 27Z" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M56 27C67 27 73 41 73 55C73 67 67 75 59 75C56 75 55 71 55 63V32C55 28.5 55.5 27 56 27Z" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M11 49C20 52 26 44 36 44C45 44 47 50 50 50C53 50 55 44 64 44C74 44 80 52 89 49" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="visual-logo-text">
+            <div class="visual-brand-main">TALLERES</div>
+            <div class="visual-brand-sub-lines">DE RESPIRACIÓN Y<br>GESTIÓN DE ESTRÉS</div>
+          </div>
+        </div>
+
+        <div class="slide-dots">
+          <span class="slide-dot active" data-index="0"></span>
+          <span class="slide-dot" data-index="1"></span>
+          <span class="slide-dot" data-index="2"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- RECONEXIÓN -->
+    <div class="service-block" id="reconexion">
+      <div class="service-text">
+        <h3 class="service-title">Reconexión</h3>
+        <p class="service-subtitle">Acompañamiento Personalizado 1 a 1 · Duración: 8 Semanas</p>
+        <p class="service-meta">100% Online · Plan a la medida</p>
+        <p class="service-desc">Si sientes que el cansancio acumulado ya no se resuelve con un fin de semana libre, este proceso intensivo de 8 semanas se diseña a la medida de tus retos, dificultades y objetivos. Te acompañamos semana a semana con respiración, biohacking y formatos de cargas y descargas para bajarle la intensidad al día a día y elevar tu performance.</p>
+
+        <div class="exclusivity">
+          <strong>Cupos limitados:</strong> Acompañamiento exclusivo para un máximo de <strong>5 personas</strong> en simultáneo para garantizar seguimiento real y personalizado.
+        </div>
+
+        <div class="recon-highlights">
+          <div class="recon-item">
+            <div class="recon-num">8 Semanas</div>
+            <div class="recon-label">Acompañamiento<br>1 a 1 continuo</div>
+          </div>
+          <div class="recon-item">
+            <div class="recon-num">60 min</div>
+            <div class="recon-label">Sesión privada<br>semanal en vivo</div>
+          </div>
+          <div class="recon-item">
+            <div class="recon-num">24/7</div>
+            <div class="recon-label">Videos a medida<br>y soporte directo</div>
+          </div>
+        </div>
+
+        <a href="https://wa.me/51974622184?text=Hola%20Piero,%20me%20interesa%20aplicar%20a%20Reconexi%C3%B3n%201%20a%201%20de%208%20semanas" target="_blank" rel="noopener" class="btn btn-primary">
+          <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+          Aplicar a una plaza
+        </a>
+        <span class="cta-microcopy">Conversas directo con Piero · Sin bots · Llamada inicial de 15 min para evaluar tu caso</span>
+      </div>
+
+      <!-- Carrusel Reconexión + Logo Horizontal Oficial -->
+      <div class="service-visual visual-reconexion" id="reconexion-slider">
+        <div class="service-slideshow">
+          <img class="service-photo active" src="reconexion-1.jpg" loading="lazy" alt="Reconexión acompañamiento 1 a 1 MBS">
+          <img class="service-photo" src="reconexion-2.jpg" loading="lazy" alt="Plan personalizado de respiración y biohacking MBS">
+        </div>
+
+        <div class="visual-logo-lockup">
+          <svg width="92" height="92" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="46" stroke="#FFFFFF" stroke-width="3.2"/>
+            <circle cx="50" cy="50" r="39" stroke="#FFFFFF" stroke-width="2.4"/>
+            <line x1="50" y1="22" x2="50" y2="48" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 27C33 27 27 41 27 55C27 67 33 75 41 75C44 75 45 71 45 63V32C45 28.5 44.5 27 44 27Z" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M56 27C67 27 73 41 73 55C73 67 67 75 59 75C56 75 55 71 55 63V32C55 28.5 55.5 27 56 27Z" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M11 49C20 52 26 44 36 44C45 44 47 50 50 50C53 50 55 44 64 44C74 44 80 52 89 49" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="visual-logo-text">
+            <div class="visual-brand-main">RECONEXIÓN</div>
+            <div class="visual-brand-sub-single">ACOMPAÑAMIENTO PERSONALIZADO</div>
+          </div>
+        </div>
+
+        <div class="slide-dots">
+          <span class="slide-dot active" data-index="0"></span>
+          <span class="slide-dot" data-index="1"></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECCIÓN FUNDADOR: PIERO SÁENZ & ACREDITACIONES -->
+<section class="founder" id="fundador">
+  <div class="founder-inner">
+    <div class="founder-grid">
+
+      <!-- Retrato con mismo filtro de marca MBS -->
+      <div class="founder-photo-wrap">
+        <img class="founder-photo" src="piero-saenz.jpg" loading="lazy" alt="Piero Sáenz Salas — Fundador de MBS">
+        <div class="founder-caption">
+          <strong>Piero Sáenz Salas</strong>
+          <span>Fundador &amp; Director de MBS</span>
+        </div>
+      </div>
+
+      <!-- Historia y Acreditaciones -->
+      <div>
+        <p class="section-label">Quién está detrás de MBS</p>
+        <h2 class="section-title">Del océano extremo a la regulación de tu sistema nervioso.</h2>
+        <p class="founder-bio">
+          Mi camino con la respiración no nació en un aula, sino frente a olas gigantes donde mantener la calma bajo el agua es la diferencia entre el pánico y la supervivencia. Al formarme en fisiología respiratoria, apnea y seguridad oceánica, comprobé que los mismos mecanismos que regulan el oxígeno y el CO₂ en el mar son la herramienta más directa para apagar el estrés crónico, mejorar el sueño y elevar el rendimiento diario.
+        </p>
+        <p class="founder-bio">
+          Creé <strong>MBS (Mind | Body | Spirit)</strong> para aterrizar esa ciencia en protocolos prácticos y personalizados, lejos de fórmulas genéricas, acompañando tanto a deportistas de alto rendimiento como a profesionales y empresas.
+        </p>
+
+        <div class="credentials-box">
+          <div class="credentials-title">Certificaciones, Formación &amp; Trayectoria</div>
+          <ul class="credentials-list">
+            <li>
+              <span class="cred-dot"></span>
+              <span><strong>Certificado en Oxygen Advantage:</strong> Especialista en fisiología respiratoria aplicada, tolerancia al CO₂, eficiencia de oxígeno y optimización del rendimiento físico y mental.</span>
+            </li>
+            <li>
+              <span class="cred-dot"></span>
+              <span><strong>Certificado en Survival Apnea:</strong> Formación acreditada en control emocional bajo presión, gestión del pánico y resiliencia acuática.</span>
+            </li>
+            <li>
+              <span class="cred-dot"></span>
+              <span><strong>Formación en BWRAG (Big Wave Risk Assessment Group):</strong> Capacitado en protocolos internacionales de seguridad, evaluación de riesgos y rescate en olas grandes.</span>
+            </li>
+            <li>
+              <span class="cred-dot"></span>
+              <span><strong>Deportista Calificado &amp; Entrenador Nacional (FENTA 2025):</strong> 5.º puesto en el Campeonato Internacional de Ola Grande de Pico Alto 2025 (segundo mejor peruano) y preparador de apnea de la Selección Nacional Junior de Surf.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BLOQUE FINAL DE CONTACTO CON ACCESOS DIRECTOS -->
+<section class="cta-strip" id="contacto">
+  <div class="cta-inner">
+    <p class="cta-eyebrow">Siguiente Paso</p>
+    <h2>¿Listo para entrenar tu calma bajo presión?</h2>
+    <p>Conversemos unos minutos para entender tu objetivo actual y recomendarte el camino exacto para ti.</p>
+
+    <div class="cta-main-wrap">
+      <a href="https://wa.me/51974622184?text=Hola%20Piero,%20me%20gustar%C3%ADa%20conversar%20sobre%20los%20servicios%20de%20MBS" target="_blank" rel="noopener" class="btn btn-celeste cta-main-btn">
+        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+        Conversemos por WhatsApp
+      </a>
+      <span class="cta-microcopy">Conversas directo con Piero · Sin bots · Llamada inicial de 15 min para evaluar tu caso</span>
+    </div>
+
+    <div class="cta-quick-wrap">
+      <span class="cta-quick-label">¿Ya sabes qué programa buscas? Escribe directo:</span>
+      <div class="cta-quick-links">
+        <a href="https://wa.me/51974622184?text=Hola%20Piero,%20quiero%20info%20sobre%20Ocean%20Training%20(Piscina%20%26%20Mar)" target="_blank" rel="noopener" class="cta-quick-btn">
+          <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+          Ocean Training (Piscina &amp; Mar)
+        </a>
+        <a href="https://wa.me/51974622184?text=Hola%20Piero,%20quiero%20info%20sobre%20Talleres%20MBS%20%26%20Empresas" target="_blank" rel="noopener" class="cta-quick-btn">
+          <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+          Talleres MBS &amp; Empresas
+        </a>
+        <a href="https://wa.me/51974622184?text=Hola%20Piero,%20quiero%20info%20sobre%20Reconexi%C3%B3n%201%3A1%20(8%20Semanas)" target="_blank" rel="noopener" class="cta-quick-btn">
+          <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+          Reconexión 1:1 (8 Semanas)
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTÓN FLOTANTE DE WHATSAPP -->
+<a href="https://wa.me/51974622184?text=Hola%20Piero,%20me%20gustar%C3%ADa%20recibir%20asesor%C3%ADa%20sobre%20MBS" target="_blank" rel="noopener" class="wa-float" id="wa-float" aria-label="Contactar por WhatsApp">
+  <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+  <span>Contacto</span>
+</a>
+
+<!-- FOOTER CON LOGO OFICIAL -->
+<footer>
+  <a class="nav-brand" href="#">
+    <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="46" stroke="#003146" stroke-width="3.2"/>
+      <circle cx="50" cy="50" r="39" stroke="#003146" stroke-width="2.2"/>
+      <line x1="50" y1="22" x2="50" y2="48" stroke="#003146" stroke-width="3" stroke-linecap="round"/>
+      <path d="M44 28C33 28 27 42 27 56C27 68 33 75 41 75C44 75 45 71 45 64V33C45 29.5 44.5 28 44 28Z" stroke="#003146" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M56 28C67 28 73 42 73 56C73 68 67 75 59 75C56 75 55 71 55 64V33C55 29.5 55.5 28 56 28Z" stroke="#003146" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M11 49C20 52 26 44 36 44C45 44 47 50 50 50C53 50 55 44 64 44C74 44 80 52 89 49" stroke="#003146" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div class="nav-brand-text">
+      <span class="nav-brand-title" style="font-size:17px;">MBS</span>
+      <span class="nav-brand-sub">MIND | BODY | SPIRIT</span>
+    </div>
+  </a>
+  <span>Piero Sáenz · Respiración, Apnea &amp; Alto Rendimiento</span>
+  <span>© 2026 MBS · Punta Hermosa, Lima</span>
+</footer>
+
+<!-- SCRIPTS: HERO PARALLAX, BOTÓN FLOTANTE, MENÚ MÓVIL Y CARRUSELES INTERACTIVOS -->
+<script>
+const heroContent = document.getElementById('hero-content');
+const waFloat = document.getElementById('wa-float');
+const navToggle = document.getElementById('nav-toggle');
+const navLinks = document.getElementById('nav-links');
+const mainNav = document.getElementById('main-nav');
+
+function closeMenu() {
+  if (navToggle) navToggle.checked = false;
+  if (navLinks) navLinks.classList.remove('open');
+}
+
+if (navLinks) {
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (mainNav && !mainNav.contains(e.target)) {
+      closeMenu();
+    }
+  });
+}
+
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const heroHeight = window.innerHeight;
+
+  if (heroContent && scrollY <= heroHeight) {
+    const progress = scrollY / heroHeight;
+    heroContent.style.transform = `translateY(${scrollY * 0.28}px)`;
+    heroContent.style.opacity = Math.max(0, 1 - progress * 1.35);
+  }
+
+  if (waFloat) {
+    waFloat.classList.toggle('visible', scrollY > 450);
+  }
+
+  if (navToggle && navToggle.checked) {
+    closeMenu();
+  }
+}, { passive: true });
+
+// Carruseles con pausa al pasar el cursor y reinicio limpio al hacer clic
+document.querySelectorAll('.service-visual').forEach(container => {
+  const slides = container.querySelectorAll('.service-slideshow .service-photo');
+  const dots = container.querySelectorAll('.slide-dot');
+  if (slides.length <= 1) return;
+
+  let current = 0;
+  let timer = null;
+
+  function goTo(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  function startTimer() {
+    stopTimer();
+    timer = setInterval(() => goTo(current + 1), 4000);
+  }
+
+  function stopTimer() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+      goTo(idx);
+      startTimer();
+    });
+  });
+
+  container.addEventListener('mouseenter', stopTimer);
+  container.addEventListener('mouseleave', startTimer);
+
+  startTimer();
+});
+</script>
+
+</body>
+</html>
